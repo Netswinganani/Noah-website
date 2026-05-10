@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noah's Ark Pre-School & Day Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #FFD93D;
+    --yellow-dark: #F4A400;
+    --blue: #4ECDC4;
+    --blue-dark: #2AA8A0;
+    --coral: #FF6B6B;
+    --coral-dark: #E84545;
+    --green: #6BCB77;
+    --green-dark: #3DA64A;
+    --purple: #9B72CF;
+    --cream: #FFF8EE;
+    --warm: #FFF3D4;
+    --sky: #E8F7FF;
+    --deep-sky: #B8E4FF;
+    --grass: #C8F0AA;
+    --deep-grass: #8ED96A;
+    --sand: #FDE8B0;
+    --sunset: #FFD6A5;
+    --dusk: #FFBCBC;
+    --midnight: #3D5A80;
+    --white: #FFFFFF;
+    --text: #2C2C2C;
+    --text-muted: #666666;
+    --radius-xl: 32px;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --shadow-clay: 0 8px 32px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+    --shadow-clay-hover: 0 16px 48px rgba(0,0,0,0.14), 0 4px 16px rgba(0,0,0,0.08);
+    --font-display: 'Baloo 2', cursive;
+    --font-body: 'Nunito', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--text);
+    overflow-x: hidden;
+    background: var(--cream);
+  }
+
+  /* ─── ZONE BACKGROUNDS ─────────────────────────────────── */
+
+  .zone-hero {
+    background: linear-gradient(180deg,
+      var(--sky) 0%,
+      var(--deep-sky) 40%,
+      var(--warm) 80%,
+      var(--sand) 100%
+    );
+    position: relative;
+  }
+
+  .zone-middle {
+    background: linear-gradient(180deg,
+      var(--grass) 0%,
+      #E8F5D0 30%,
+      var(--cream) 70%,
+      var(--warm) 100%
+    );
+    position: relative;
+  }
+
+  .zone-bottom {
+    background: linear-gradient(180deg,
+      var(--sunset) 0%,
+      var(--dusk) 40%,
+      #C9B8E8 80%,
+      var(--midnight) 100%
+    );
+    position: relative;
+  }
+
+  /* ─── CLOUDS (CSS only) ───────────────────────────────── */
+
+  .clouds {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 180px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .cloud {
+    position: absolute;
+    background: rgba(255,255,255,0.85);
+    border-radius: 50px;
+    animation: drift linear infinite;
+  }
+  .cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: rgba(255,255,255,0.85);
+    border-radius: 50%;
+  }
+  .cloud-1 { width:120px; height:40px; top:30px; left:-140px; animation-duration: 40s; }
+  .cloud-1::before { width:70px; height:70px; top:-35px; left:15px; }
+  .cloud-1::after  { width:50px; height:50px; top:-25px; left:55px; }
+  .cloud-2 { width:160px; height:50px; top:70px; left:-200px; animation-duration: 60s; animation-delay:-20s; }
+  .cloud-2::before { width:90px; height:90px; top:-45px; left:20px; }
+  .cloud-2::after  { width:65px; height:65px; top:-35px; left:75px; }
+  .cloud-3 { width:100px; height:35px; top:20px; left:-120px; animation-duration: 50s; animation-delay:-35s; }
+  .cloud-3::before { width:60px; height:60px; top:-30px; left:10px; }
+  .cloud-3::after  { width:45px; height:45px; top:-22px; left:48px; }
+
+  @keyframes drift { from { transform: translateX(0); } to { transform: translateX(110vw); } }
+
+  /* ─── 3D ARK TRANSITION ELEMENT ──────────────────────── */
+
+  .ark-transition {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    margin: -60px 0 -60px;
+    pointer-events: none;
+  }
+
+  .ark-scene {
+    perspective: 600px;
+    width: 280px;
+    height: 140px;
+  }
+
+  .ark-3d {
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    animation: ark-rock 6s ease-in-out infinite;
+    position: relative;
+  }
+
+  @keyframes ark-rock {
+    0%, 100% { transform: rotateX(5deg) rotateZ(-2deg); }
+    50%       { transform: rotateX(8deg) rotateZ(2deg); }
+  }
+
+  .ark-hull {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 240px;
+    height: 70px;
+    background: linear-gradient(180deg, #B5651D 0%, #8B4513 100%);
+    border-radius: 0 0 80px 80px / 0 0 40px 40px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25), inset 0 -4px 12px rgba(255,255,255,0.1);
+  }
+
+  .ark-deck {
+    position: absolute;
+    bottom: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 50px;
+    background: linear-gradient(180deg, #DEB887 0%, #C8A068 100%);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.1);
+  }
+
+  .ark-cabin {
+    position: absolute;
+    bottom: 110px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 45px;
+    background: linear-gradient(180deg, #CD853F 0%, #A0522D 100%);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    box-shadow: 0 -4px 12px rgba(0,0,0,0.15);
+  }
+
+  .ark-roof {
+    position: absolute;
+    bottom: 150px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 70px solid transparent;
+    border-right: 70px solid transparent;
+    border-bottom: 40px solid #8B4513;
+    filter: drop-shadow(0 -4px 8px rgba(0,0,0,0.2));
+  }
+
+  .ark-window {
+    position: absolute;
+    width: 18px; height: 18px;
+    background: var(--sky);
+    border-radius: 50%;
+    border: 3px solid #8B4513;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+  }
+  .ark-window-1 { bottom: 60px; left: 30px; }
+  .ark-window-2 { bottom: 60px; right: 30px; }
+
+  .ark-waves {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+  }
+
+  .wave-curl {
+    width: 48px; height: 24px;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    border: 5px solid rgba(78,205,196,0.7);
+    border-bottom: none;
+    animation: wave-bob 2s ease-in-out infinite;
+  }
+  .wave-curl:nth-child(2) { animation-delay: 0.3s; }
+  .wave-curl:nth-child(3) { animation-delay: 0.6s; }
+  .wave-curl:nth-child(4) { animation-delay: 0.9s; }
+  .wave-curl:nth-child(5) { animation-delay: 1.2s; }
+
+  @keyframes wave-bob {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.6); }
+  }
+
+  /* ─── 3D RAINBOW ──────────────────────────────────────── */
+
+  .rainbow-3d {
+    position: absolute;
+    right: 60px;
+    top: 80px;
+    width: 200px;
+    height: 100px;
+    perspective: 400px;
+    pointer-events: none;
+  }
+
+  .rainbow-arc {
+    width: 200px;
+    height: 200px;
+    position: relative;
+    transform: rotateX(40deg) rotateY(-15deg);
+    transform-style: preserve-3d;
+    animation: rainbow-shimmer 8s ease-in-out infinite;
+  }
+
+  @keyframes rainbow-shimmer {
+    0%, 100% { transform: rotateX(40deg) rotateY(-15deg); }
+    50% { transform: rotateX(45deg) rotateY(-10deg); }
+  }
+
+  .arc-band {
+    position: absolute;
+    border-radius: 50%;
+    border-style: solid;
+    border-color: transparent;
+    border-top-style: solid;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+  }
+
+  .arc-1 { width:200px; height:200px; border-top-color:#FF6B6B; border-width:14px; }
+  .arc-2 { width:176px; height:176px; border-top-color:#FF9F40; border-width:14px; left:calc(50% - 0px); margin-left:0; bottom:12px; }
+  .arc-3 { width:152px; height:152px; border-top-color:#FFD93D; border-width:14px; bottom:24px; }
+  .arc-4 { width:128px; height:128px; border-top-color:#6BCB77; border-width:14px; bottom:36px; }
+  .arc-5 { width:104px; height:104px; border-top-color:#4ECDC4; border-width:14px; bottom:48px; }
+  .arc-6 { width:80px;  height:80px;  border-top-color:#9B72CF; border-width:14px; bottom:60px; }
+
+  /* ─── NAV ─────────────────────────────────────────────── */
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 40px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    transition: padding 0.3s;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: var(--shadow-clay);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Placeholder for logo image */
+  .logo-img-slot {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: var(--shadow-clay);
+    /* Remove display:none and uncomment src when you have the logo */
+   /* display: none;*/
+  }
+
+  .logo-text-wrap {}
+  .logo-name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--text);
+    line-height: 1.1;
+  }
+  .logo-tag {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 100px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-links a:hover {
+    background: var(--yellow);
+    color: var(--text);
+  }
+
+  .nav-cta {
+    background: var(--coral) !important;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(255,107,107,0.4);
+  }
+  .nav-cta:hover {
+    background: var(--coral-dark) !important;
+    color: white !important;
+  }
+
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 8px;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+
+  /* ─── HERO ────────────────────────────────────────────── */
+
+  .hero {
+    padding: 140px 40px 200px;
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.8);
+    border: 2px solid var(--yellow);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #B8860B;
+    margin-bottom: 20px;
+    backdrop-filter: blur(8px);
+  }
+
+  .hero-badge-dot {
+    width: 8px; height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.6; }
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  .hero-title span {
+    color: var(--coral);
+    display: inline-block;
+    position: relative;
+  }
+
+  .hero-title span::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--yellow);
+    border-radius: 3px;
+    transform: scaleX(0.9) translateX(5%);
+  }
+
+  .hero-subtitle {
+    font-size: 18px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 480px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--coral);
+    color: white;
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 16px;
+    padding: 16px 32px;
+    border-radius: 100px;
+    text-decoration: none;
+    box-shadow: 0 6px 24px rgba(255,107,107,0.45);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(255,107,107,0.5); }
+  .btn-primary:active { transform: translateY(-1px); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.9);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 16px;
+    padding: 16px 32px;
+    border-radius: 100px;
+    text-decoration: none;
+    box-shadow: var(--shadow-clay);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 2px solid rgba(0,0,0,0.06);
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+  }
+  .btn-secondary:hover { transform: translateY(-3px); box-shadow: var(--shadow-clay-hover); }
+
+  /* Hero visual side */
+  .hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 420px;
+  }
+
+  /* Photo slots */
+  .photo-slot {
+    position: absolute;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-clay-hover);
+    background: rgba(255,255,255,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid white;
+  }
+  .photo-slot img { width: 100%; height: 100%; object-fit: cover; }
+
+  .photo-slot-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    padding: 12px;
+    background: rgba(255,255,255,0.7);
+    width: 100%; height: 100%;
+  }
+  .photo-slot-placeholder .icon { font-size: 28px; }
+
+  .photo-main {
+    width: 240px; height: 280px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-3deg);
+    z-index: 3;
+    animation: float-main 4s ease-in-out infinite;
+  }
+  @keyframes float-main {
+    0%, 100% { transform: translate(-50%, -50%) rotate(-3deg) translateY(0); }
+    50% { transform: translate(-50%, -50%) rotate(-3deg) translateY(-10px); }
+  }
+
+  .photo-side-1 {
+    width: 160px; height: 180px;
+    top: 20%; left: 5%;
+    z-index: 2;
+    transform: rotate(4deg);
+    animation: float-s1 5s ease-in-out infinite;
+  }
+  @keyframes float-s1 {
+    0%, 100% { transform: rotate(4deg) translateY(0); }
+    50% { transform: rotate(4deg) translateY(-6px); }
+  }
+
+  .photo-side-2 {
+    width: 150px; height: 170px;
+    bottom: 10%; right: 5%;
+    z-index: 2;
+    transform: rotate(-5deg);
+    animation: float-s2 6s ease-in-out infinite;
+  }
+  @keyframes float-s2 {
+    0%, 100% { transform: rotate(-5deg) translateY(0); }
+    50% { transform: rotate(-5deg) translateY(-8px); }
+  }
+
+  /* Floating clay blobs */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.25;
+    animation: blob-float 8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob-1 { width:200px; height:200px; background:var(--yellow); top:-60px; right:-80px; }
+  .blob-2 { width:150px; height:150px; background:var(--blue); bottom:-40px; left:-60px; animation-delay:3s; }
+  .blob-3 { width:100px; height:100px; background:var(--green); top:30%; right:-30px; animation-delay:5s; }
+  @keyframes blob-float {
+    0%,100% { transform: scale(1) translate(0,0); }
+    50% { transform: scale(1.08) translate(10px,-10px); }
+  }
+
+  /* Stars */
+  .star {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .star-shape {
+    font-size: 24px;
+    animation: star-spin 12s linear infinite;
+    display: block;
+  }
+  @keyframes star-spin {
+    from { transform: rotate(0); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* ─── TRUST STRIP ─────────────────────────────────────── */
+
+  .trust-strip {
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius-xl);
+    padding: 28px 40px;
+    max-width: 1000px;
+    margin: 0 auto 60px;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-clay);
+    border: 2px solid rgba(255,255,255,0.6);
+    position: relative;
+    z-index: 5;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .trust-icon {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  /* ─── SECTION SHARED ──────────────────────────────────── */
+
+  .section-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .section-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--yellow);
+    color: #7A6000;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .section-subtitle {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ─── WHO CAN JOIN ────────────────────────────────────── */
+
+  .who-section {
+    padding: 100px 0 60px;
+  }
+
+  .program-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .program-card {
+    background: white;
+    border-radius: var(--radius-xl);
+    padding: 36px 28px;
+    box-shadow: var(--shadow-clay);
+    border: 3px solid transparent;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .program-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    opacity: 0.12;
+    transition: transform 0.4s;
+  }
+
+  .program-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-clay-hover); }
+  .program-card:hover::before { transform: scale(1.4); }
+
+  .program-card.baby::before { background: var(--blue); }
+  .program-card.baby { border-color: rgba(78,205,196,0.3); }
+  .program-card.baby:hover { border-color: var(--blue); }
+
+  .program-card.preschool::before { background: var(--yellow); }
+  .program-card.preschool { border-color: rgba(255,217,61,0.3); }
+  .program-card.preschool:hover { border-color: var(--yellow-dark); }
+
+  .program-card.aftercare::before { background: var(--coral); }
+  .program-card.aftercare { border-color: rgba(255,107,107,0.3); }
+  .program-card.aftercare:hover { border-color: var(--coral); }
+
+  .program-emoji {
+    font-size: 48px;
+    margin-bottom: 16px;
+    display: block;
+    animation: wobble 3s ease-in-out infinite;
+  }
+  @keyframes wobble {
+    0%,100% { transform: rotate(0deg); }
+    25% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+  }
+  .program-card:nth-child(2) .program-emoji { animation-delay: 1s; }
+  .program-card:nth-child(3) .program-emoji { animation-delay: 2s; }
+
+  .program-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 14px;
+    border-radius: 100px;
+    margin-bottom: 12px;
+  }
+  .baby .program-tag { background: rgba(78,205,196,0.15); color: var(--blue-dark); }
+  .preschool .program-tag { background: rgba(255,217,61,0.2); color: #7A6000; }
+  .aftercare .program-tag { background: rgba(255,107,107,0.15); color: var(--coral-dark); }
+
+  .program-title {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .program-age {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .program-desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+
+  .program-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .baby .program-link { color: var(--blue-dark); }
+  .preschool .program-link { color: #7A6000; }
+  .aftercare .program-link { color: var(--coral-dark); }
+
+  /* ─── FEATURES ─────────────────────────────────────────── */
+
+  .features-section { padding: 80px 0; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .feat-card {
+    background: white;
+    border-radius: var(--radius-xl);
+    padding: 28px 22px;
+    box-shadow: var(--shadow-clay);
+    text-align: center;
+    transition: transform 0.3s;
+  }
+  .feat-card:hover { transform: translateY(-6px); }
+
+  .feat-icon {
+    width: 60px; height: 60px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 16px;
+  }
+
+  .feat-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .feat-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ─── STAFF PHOTO SECTION ─────────────────────────────── */
+
+  .staff-section { padding: 80px 0; }
+
+  .staff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .staff-card {
+    background: white;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-clay);
+    transition: transform 0.3s;
+  }
+  .staff-card:hover { transform: translateY(-6px); }
+
+  .staff-photo {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    position: relative;
+    overflow: hidden;
+  }
+  .staff-photo img {
+    width: 100%; height: 100%; object-fit: cover;
+   /* display: none;  Remove display:none when you add photos */
+  }
+  .staff-photo-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.8;
+  }
+  .staff-photo-icon { font-size: 48px; }
+
+  .staff-info {
+    padding: 20px;
+  }
+  .staff-name {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .staff-role {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* ─── GALLERY STRIP ───────────────────────────────────── */
+
+  .gallery-section { padding: 80px 0; overflow: hidden; }
+
+  .gallery-scroll {
+    display: flex;
+    gap: 20px;
+    animation: gallery-drift 30s linear infinite;
+    width: max-content;
+    margin-bottom: 20px;
+  }
+
+  .gallery-scroll:nth-child(2) { animation-direction: reverse; animation-duration: 40s; }
+
+  @keyframes gallery-drift {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .gallery-item {
+    width: 220px; height: 160px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, var(--blue) 0%, var(--green) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: var(--shadow-clay);
+    position: relative;
+  }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover;}
+  .gallery-item:nth-child(even) { background: linear-gradient(135deg, var(--yellow-dark) 0%, var(--coral) 100%); margin-top: 20px; }
+  .gallery-item:nth-child(3n) { background: linear-gradient(135deg, var(--purple) 0%, var(--blue) 100%); margin-top: -10px; }
+
+  .gallery-label {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(0,0,0,0.35);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 8px 12px;
+    text-align: center;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ─── CONTACT/TRUST SECTION ───────────────────────────── */
+
+  .contact-section { padding: 80px 0 120px; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .contact-card {
+    background: white;
+    border-radius: var(--radius-xl);
+    padding: 48px;
+    box-shadow: var(--shadow-clay);
+  }
+
+  .contact-title {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+
+  .contact-sub {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-bottom: 36px;
+    line-height: 1.6;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1.5px solid #F0F0F0;
+  }
+  .contact-row:last-of-type { border-bottom: none; }
+
+  .contact-icon-wrap {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .contact-row-text {}
+  .contact-row-label { font-size: 12px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
+  .contact-row-val { font-size: 16px; font-weight: 700; text-decoration: none; color: var(--text); }
+  .contact-row-val:hover { color: var(--coral); }
+
+  .cta-buttons { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+
+  .btn-wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 28px;
+    border-radius: 100px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-wa-enroll {
+    background: #25D366;
+    color: white;
+    box-shadow: 0 6px 20px rgba(37,211,102,0.4);
+  }
+  .btn-wa-tour {
+    background: white;
+    color: #25D366;
+    border: 2.5px solid #25D366;
+    box-shadow: var(--shadow-clay);
+  }
+  .btn-wa:hover { transform: translateY(-3px); }
+
+  .map-card {
+    background: white;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-clay);
+  }
+
+  .map-embed {
+    width: 100%;
+    height: 280px;
+    border: none;
+  }
+
+  .map-footer {
+    padding: 20px 24px;
+  }
+
+  .map-label {
+    font-weight: 800;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .map-address {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue-dark);
+    text-decoration: none;
+  }
+  .map-link:hover { color: var(--coral); }
+
+  /* ─── MISSION BANNER ──────────────────────────────────── */
+
+  .mission-banner {
+    text-align: center;
+    padding: 80px 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .mission-quote {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 900;
+    color: white;
+    line-height: 1.2;
+    max-width: 800px;
+    margin: 0 auto 24px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+  }
+
+  .mission-attr {
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.75);
+  }
+
+  /* ─── FOOTER ──────────────────────────────────────────── */
+
+  footer {
+    background: var(--midnight);
+    color: white;
+    padding: 60px 40px 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+
+  .footer-brand-tag {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 20px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .footer-mission {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.65);
+  }
+
+  .footer-col-title {
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 20px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--yellow); }
+
+  .footer-divider {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    max-width: 1100px;
+    margin: 0 auto 28px;
+  }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* ─── FLOATING CTA ────────────────────────────────────── */
+
+  .floating-cta {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .fcta-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 22px;
+    border-radius: 100px;
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 14px;
+    text-decoration: none;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+    transition: transform 0.2s;
+    white-space: nowrap;
+    border: none;
+    cursor: pointer;
+  }
+  .fcta-btn:hover { transform: scale(1.06); }
+
+  .fcta-call {
+    background: var(--coral);
+    color: white;
+  }
+
+  .fcta-wa {
+    background: #25D366;
+    color: white;
+  }
+
+  .fcta-toggle {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: var(--midnight);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    transition: transform 0.2s, background 0.2s;
+    border: none;
+    font-family: var(--font-body);
+  }
+  .fcta-toggle:hover { transform: scale(1.08); background: var(--coral); }
+
+  .fcta-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .fcta-actions.open {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+  }
+
+  /* ─── SCROLL ANIMATIONS ───────────────────────────────── */
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ─── ANIMALS 3D ──────────────────────────────────────── */
+
+  .animal-parade {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 20px 0 0;
+    flex-wrap: wrap;
+  }
+
+  .animal-3d {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    animation: animal-bounce 3s ease-in-out infinite;
+    cursor: default;
+  }
+  .animal-3d:nth-child(2) { animation-delay: 0.5s; }
+  .animal-3d:nth-child(3) { animation-delay: 1s; }
+  .animal-3d:nth-child(4) { animation-delay: 1.5s; }
+  .animal-3d:nth-child(5) { animation-delay: 2s; }
+
+  @keyframes animal-bounce {
+    0%,100% { transform: translateY(0) scale(1); }
+    40% { transform: translateY(-12px) scale(1.05); }
+    60% { transform: translateY(-8px) scale(1.03); }
+  }
+
+  .animal-emoji { font-size: 40px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2)); }
+  .animal-shadow {
+    width: 36px; height: 8px;
+    background: rgba(0,0,0,0.15);
+    border-radius: 50%;
+    animation: shadow-pulse 3s ease-in-out infinite;
+  }
+  .animal-3d:nth-child(2) .animal-shadow { animation-delay: 0.5s; }
+  @keyframes shadow-pulse {
+    0%,100% { transform: scaleX(1); opacity: 0.15; }
+    40% { transform: scaleX(0.6); opacity: 0.08; }
+  }
+
+  /* ─── RESPONSIVE ──────────────────────────────────────── */
+
+  @media (max-width: 900px) {
+    nav { padding: 12px 24px; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    .hero { padding: 100px 24px 160px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-visual { display: none; }
+    .program-cards { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .staff-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 40px; }
+    .section-wrap { padding: 0 24px; }
+    .trust-strip { padding: 20px 24px; gap: 20px; }
+    .rainbow-3d { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .features-grid { grid-template-columns: 1fr; }
+    .staff-grid { grid-template-columns: 1fr; }
+    .floating-cta { bottom: 20px; right: 20px; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ─── NAV ──────────────────────────────────────────────── -->
+<nav id="nav">
+  <a href="#" class="nav-logo" aria-label="Noah's Ark Home">
+    <!-- When you have the logo image, replace the logo-mark div with:
+    <img src="logo.png" alt="Noah's Ark logo" class="logo-img-slot" style="display:block;"> -->
+    <!--<div class="logo-mark" aria-hidden="true">⛵</div>-->
+    <img src="./Photos/logo.png" alt="Noah's Ark logo" class="logo-img-slot" style="display:block;">
+    <div class="logo-text-wrap">
+      <div class="logo-name">Noah's Ark</div>
+      <div class="logo-tag">Pre-School & Day Care</div>
+    </div>
+  </a>
+
+  <ul class="nav-links" role="list">
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#staff">Our Team</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://wa.me/27603944012?text=Hi%20Noah%27s%20Ark!%20I%27d%20like%20to%20enroll%20my%20child." target="_blank" rel="noopener" class="nav-cta">Enroll Now</a></li>
+  </ul>
+
+  <button class="nav-hamburger" aria-label="Open menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ─── ZONE 1: HERO ──────────────────────────────────────── -->
+<section class="zone-hero" id="home">
+
+  <div class="clouds" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+
+  <!-- 3D Rainbow -->
+  <div class="rainbow-3d" aria-hidden="true">
+    <div class="rainbow-arc">
+      <div class="arc-band arc-1"></div>
+      <div class="arc-band arc-2"></div>
+      <div class="arc-band arc-3"></div>
+      <div class="arc-band arc-4"></div>
+      <div class="arc-band arc-5"></div>
+      <div class="arc-band arc-6"></div>
+    </div>
+  </div>
+
+  <!-- Decorative stars -->
+  <div class="star" style="top:15%;left:8%;" aria-hidden="true"><span class="star-shape" style="color:var(--yellow);animation-duration:14s;">✦</span></div>
+  <div class="star" style="top:30%;left:15%;" aria-hidden="true"><span class="star-shape" style="color:var(--coral);font-size:16px;animation-duration:10s;animation-direction:reverse;">✦</span></div>
+  <div class="star" style="top:12%;right:15%;" aria-hidden="true"><span class="star-shape" style="color:var(--green);font-size:18px;animation-duration:18s;">✦</span></div>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <div class="hero-badge-dot"></div>
+          Now enrolling — all ages welcome!
+        </div>
+        <h1 class="hero-title">
+          Where little<br><span>hearts</span> grow<br>big dreams
+        </h1>
+        <p class="hero-subtitle">
+          Noah's Ark is a safe, loving, and stimulating space where every child is known, celebrated, and given the very best start in life.
+        </p>
+        <div class="hero-actions">
+          <a href="https://wa.me/27603944012?text=Hi%20Noah%27s%20Ark!%20I%27d%20like%20to%20apply%20for%20my%20child." target="_blank" rel="noopener" class="btn-primary">
+            🌟 Apply Now
+          </a>
+          <a href="https://wa.me/27603944012?text=Hi%20Noah%27s%20Ark!%20I%27d%20like%20to%20book%20a%20school%20tour." target="_blank" rel="noopener" class="btn-secondary">
+            👀 Book a Tour
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Happy children at Noah's Ark">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <!-- PHOTO SLOT 1 – Main hero image -->
+        <div class="photo-slot photo-main">
+          <img src="./Photos/kids.jpg" alt="Children playing at Noah's Ark">
+          <!--<div class="photo-slot-placeholder">
+            <span class="icon">📸</span>
+            <span>Hero photo<br>(240×280)</span>
+          </div> -->
+        </div>
+        <!-- PHOTO SLOT 2 -->
+        <div class="photo-slot photo-side-1">
+          <img src="./Photos/Grad.jpg" alt="Baby room at Noah's Ark">
+         <!-- <div class="photo-slot-placeholder">
+            <span class="icon">📸</span>
+            <span>Photo 2<br>(160×180)</span>
+          </div>-->
+        </div>
+        <!-- PHOTO SLOT 3 -->
+        <div class="photo-slot photo-side-2">
+          <img src="./Photos/School.jpg" alt="Preschool activities">
+          <!--<div class="photo-slot-placeholder">
+            <span class="icon">📸</span>
+            <span>Photo 3<br>(150×170)</span>
+          </div>-->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trust strip -->
+  <div class="section-wrap">
+    <div class="trust-strip reveal">
+      <div class="trust-item">
+        <div class="trust-icon" style="background:rgba(78,205,196,0.15);">🏅</div>
+        <span>Qualified & passionate educators</span>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon" style="background:rgba(255,217,61,0.2);">🧼</div>
+        <span>Highest hygiene standards</span>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon" style="background:rgba(107,203,119,0.15);">🚌</div>
+        <span>Mini-bus collection service</span>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon" style="background:rgba(255,107,107,0.15);">❤️</div>
+        <span>Caring for children since day one</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ─── 3D ARK TRANSITION ─────────────────────────────────── -->
+<div class="ark-transition" aria-hidden="true">
+  <div class="ark-scene">
+    <div class="ark-3d">
+      <div class="ark-roof"></div>
+      <div class="ark-cabin">
+        <div class="ark-window ark-window-1"></div>
+        <div class="ark-window ark-window-2"></div>
+      </div>
+      <div class="ark-deck"></div>
+      <div class="ark-hull"></div>
+      <div class="ark-waves">
+        <div class="wave-curl"></div>
+        <div class="wave-curl"></div>
+        <div class="wave-curl"></div>
+        <div class="wave-curl"></div>
+        <div class="wave-curl"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── ZONE 2: MIDDLE ─────────────────────────────────────── -->
+<section class="zone-middle">
+
+  <!-- WHO CAN JOIN -->
+  <div class="who-section" id="programs">
+    <div class="section-wrap">
+      <div class="section-header reveal">
+        <div class="section-label">Who can join?</div>
+        <h2 class="section-title">A place for every child</h2>
+        <p class="section-subtitle">From tiny babies to grade 7 learners — Noah's Ark has a warm, purposeful program for every stage.</p>
+      </div>
+
+      <div class="program-cards">
+        <a class="program-card baby reveal reveal-delay-1" href="https://maps.app.goo.gl/yDayK9RJVYzbncow8" target="_blank" rel="noopener">
+          <span class="program-emoji">👶</span>
+          <span class="program-tag">Baby Room</span>
+          <h3 class="program-title">Babies</h3>
+          <p class="program-age">3 – 18 months</p>
+          <p class="program-desc">Safe, calm and loving. Our baby room provides a secure nest where little ones build healthy routines, bond with experienced carers, and discover the world through play and sensory exploration.</p>
+          <span class="program-link">Discover more →</span>
+        </a>
+
+        <a class="program-card preschool reveal reveal-delay-2" href="https://maps.app.goo.gl/yDayK9RJVYzbncow8" target="_blank" rel="noopener">
+          <span class="program-emoji">🎨</span>
+          <span class="program-tag">Pre-School</span>
+          <h3 class="program-title">Preschool</h3>
+          <p class="program-age">18 months – Grade R</p>
+          <p class="program-desc">Where little minds blossom. Our play-based curriculum blends structured learning with creative exploration — laying strong literacy, numeracy, and social foundations in a joyful environment.</p>
+          <span class="program-link">Discover more →</span>
+        </a>
+
+        <a class="program-card aftercare reveal reveal-delay-3" href="https://maps.app.goo.gl/yDayK9RJVYzbncow8" target="_blank" rel="noopener">
+          <span class="program-emoji">📚</span>
+          <span class="program-tag">Aftercare</span>
+          <h3 class="program-title">Aftercare</h3>
+          <p class="program-age">Grade 1 – Grade 7</p>
+          <p class="program-desc">Homework done, friends made, hunger sorted. Our mini-bus collects from Irene Primary and Trinity House. Supervised sessions, healthy meals, and space to just be a kid.</p>
+          <span class="program-link">Discover more →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANIMAL PARADE -->
+  <div class="section-wrap" style="padding-bottom: 80px;" aria-hidden="true">
+    <div class="animal-parade">
+      <div class="animal-3d">
+        <div class="animal-emoji">🦁</div>
+        <div class="animal-shadow"></div>
+      </div>
+      <div class="animal-3d">
+        <div class="animal-emoji">🐘</div>
+        <div class="animal-shadow"></div>
+      </div>
+      <div class="animal-3d">
+        <div class="animal-emoji">🦒</div>
+        <div class="animal-shadow"></div>
+      </div>
+      <div class="animal-3d">
+        <div class="animal-emoji">🦓</div>
+        <div class="animal-shadow"></div>
+      </div>
+      <div class="animal-3d">
+        <div class="animal-emoji">🦏</div>
+        <div class="animal-shadow"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES / WHY NOAH'S ARK -->
+  <div class="features-section" id="about">
+    <div class="section-wrap">
+      <div class="section-header reveal">
+        <div class="section-label">Why Noah's Ark?</div>
+        <h2 class="section-title">Everything your child deserves</h2>
+        <p class="section-subtitle">We've built a place where every detail — the people, the space, the approach — is designed with children's wellbeing at its heart.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feat-card reveal reveal-delay-1">
+          <div class="feat-icon" style="background:rgba(78,205,196,0.15);">💛</div>
+          <h3 class="feat-title">Loving environment</h3>
+          <p class="feat-desc">Every child is valued, known by name, and welcomed like family every single day.</p>
+        </div>
+        <div class="feat-card reveal reveal-delay-2">
+          <div class="feat-icon" style="background:rgba(255,217,61,0.2);">🎓</div>
+          <h3 class="feat-title">Experienced educators</h3>
+          <p class="feat-desc">Qualified, passionate teachers who understand each child's unique strengths and learning style.</p>
+        </div>
+        <div class="feat-card reveal reveal-delay-3">
+          <div class="feat-icon" style="background:rgba(107,203,119,0.15);">🌱</div>
+          <h3 class="feat-title">Holistic development</h3>
+          <p class="feat-desc">Social, emotional, physical, and cognitive growth are woven into every activity and interaction.</p>
+        </div>
+        <div class="feat-card reveal reveal-delay-1">
+          <div class="feat-icon" style="background:rgba(155,114,207,0.15);">🧩</div>
+          <h3 class="feat-title">Learn through play</h3>
+          <p class="feat-desc">Our play-based approach makes learning joyful, hands-on, and deeply meaningful.</p>
+        </div>
+        <div class="feat-card reveal reveal-delay-2">
+          <div class="feat-icon" style="background:rgba(255,107,107,0.15);">👥</div>
+          <h3 class="feat-title">Individual attention</h3>
+          <p class="feat-desc">Small class sizes mean your child always gets the support and recognition they need.</p>
+        </div>
+        <div class="feat-card reveal reveal-delay-3">
+          <div class="feat-icon" style="background:rgba(78,205,196,0.15);">📖</div>
+          <h3 class="feat-title">Strong foundations</h3>
+          <p class="feat-desc">Structured literacy and numeracy activities prepare children for academic success ahead.</p>
+        </div>
+        <div class="feat-card reveal reveal-delay-1">
+          <div class="feat-icon" style="background:rgba(255,217,61,0.2);">🤝</div>
+          <h3 class="feat-title">Family partnership</h3>
+          <p class="feat-desc">Open communication and collaboration between school and home — because you know your child best.</p>
+        </div>
+        <div class="feat-card reveal reveal-delay-2">
+          <div class="feat-icon" style="background:rgba(107,203,119,0.15);">🎵</div>
+          <h3 class="feat-title">Extracurriculars</h3>
+          <p class="feat-desc">Art, music, and physical education let children explore their talents beyond the classroom.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAFF SECTION -->
+  <div class="staff-section" id="staff">
+    <div class="section-wrap">
+      <div class="section-header reveal">
+        <div class="section-label">Our Team</div>
+        <h2 class="section-title">Meet the people who care</h2>
+        <p class="section-subtitle">Warm, qualified, and devoted — our team shows up every day because they love what they do.</p>
+      </div>
+
+      <div class="staff-grid">
+        <!-- STAFF PHOTO SLOTS – add name/role and uncomment <img> when ready -->
+        <div class="staff-card reveal reveal-delay-1">
+          <div class="staff-photo" style="background:linear-gradient(135deg,#4ECDC4,#2AA8A0);">
+            <img src="./Photos/Staff.jpg" alt="Staff member name">
+            <!--<div class="staff-photo-placeholder">
+              <div class="staff-photo-icon">👩‍🏫</div>
+              <div>Staff photo</div>
+            </div>-->
+          </div>
+          <div class="staff-info">
+            <div class="staff-name">Teacher : Mrs</div>
+            <div class="staff-role">Lead Educator · Baby Room</div>
+          </div>
+        </div>
+
+        <div class="staff-card reveal reveal-delay-2">
+          <div class="staff-photo" style="background:linear-gradient(135deg,#FFD93D,#F4A400);">
+            <img src="./Photos/Staff.jpg" alt="Staff member name">
+            <!--<div class="staff-photo-placeholder">
+              <div class="staff-photo-icon">👩‍🏫</div>
+              <div>Staff photo</div>
+            </div>-->
+          </div>
+          <div class="staff-info">
+            <div class="staff-name">Prinipal :Mrs Tivane Esther</div>
+            <div class="staff-role">Head of Pre-School</div>
+          </div>
+        </div>
+
+        <div class="staff-card reveal reveal-delay-3">
+          <div class="staff-photo" style="background:linear-gradient(135deg,#FF6B6B,#9B72CF);">
+            <img src="./Photos/Staff.jpg" alt="Staff member name">
+            <!--<div class="staff-photo-placeholder">
+              <div class="staff-photo-icon">👨‍🏫</div>
+              <div>Staff photo</div>
+            </div>-->
+          </div>
+          <div class="staff-info">
+            <div class="staff-name">Teacher : Mrs</div>
+            <div class="staff-role">Aftercare Coordinator</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY STRIP -->
+<div class="gallery-section" id="gallery">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-label">Life at Noah's Ark</div>
+      <h2 class="section-title">A peek inside</h2>
+      <p class="section-subtitle">
+        Every day is full of moments worth capturing — add your school photos and let the joy speak for itself.
+      </p>
+    </div>
+  </div>
+
+  <!-- Row 1 – auto-scrolling -->
+  <div class="gallery-scroll" aria-label="Gallery of school life">
+    <!-- Duplicate items create the seamless loop illusion -->
+    <div class="gallery-item">
+      <img src="./Photos/Outdoor.jpg" alt="Children at Noah's Ark">
+      <span class="gallery-label">Outdoor play</span>
+    </div>
+
+    <div class="gallery-item">
+      <img src="./Photos/Arts.jpg" alt="Art activity">
+      <span class="gallery-label">Art & craft</span>
+    </div>
+
+    <div class="gallery-item">
+      <img src="./Photos/stock.jpg" alt="Baby room">
+      <span class="gallery-label">Baby room</span>
+    </div>
+
+    <div class="gallery-item">
+      <img src="./Photos/stock.jpg" alt="Story time">
+      <span class="gallery-label">Story time</span>
+    </div>
+
+    <div class="gallery-item">
+      <img src="./Photos/indoor.jpg" alt="Music time">
+      <span class="gallery-label">Music & movement</span>
+    </div>
+
+    <div class="gallery-item">
+      <img src="./Photos/stock.jpg" alt="Meal time">
+      <span class="gallery-label">Lunch time</span>
+    </div>
+
+    <!-- Duplicates for seamless loop -->
+    <div class="gallery-item">
+      <img src="./Photos/Outdoor.jpg" alt="Children at Noah's Ark">
+      <span class="gallery-label">Outdoor play</span>
+    </div>
+
+    <div class="gallery-item">
+      <img src="./Photos/Arts.jpg" alt="Art activity">
+      <span class="gallery-label">Art & craft</span>
+    </div>
+
+    <div class="gallery-item">
+      <img src="./Photos/stock.jpg" alt="Baby room">
+      <span class="gallery-label">Baby room</span>
+    </div>
+
+    <div class="gallery-item">
+      <img src="./Photos/stock.jpg" alt="Story time">
+      <span class="gallery-label">Story time</span>
+    </div>
+
+    <div class="gallery-item">
+      <img src="./Photos/indoor.jpg" alt="Music time">
+      <span class="gallery-label">Music & movement</span>
+    </div>
+
+    <div class="gallery-item">
+      <img src="./Photos/stock.jpg" alt="Meal time">
+      <span class="gallery-label">Lunch time</span>
+    </div>
+  </div>
+
+  <!-- Row 2 – reversed -->
+  <div class="gallery-scroll" aria-hidden="true">
+    <div class="gallery-item">
+      <img src="./Photos/stock.jpg" alt="Preschool class">
+      <span class="gallery-label">Preschool class</span>
+    </div>
+
+    <div class="gallery-item">
+      <img src="./Photos/stock.jpg" alt="Aftercare homework">
+      <span class="gallery-label">Aftercare homework</span>
+    </div>
+
+    <div class="gallery-item">
+      <img src="./Photos/stock.jpg" alt="Tummy time">
+      <span class="gallery-label">Tummy time</span>
+    </div>
+
+    <div class="gallery-item">
+      <img src="./Photos/stock.jpg" alt="Garden time">
+      <span class="gallery-label">Garden time</span>
+    </div>
+
+    <div class="gallery-item">
+      <img src="./Photos/stock.jpg" alt="Dress up day">
+      <span class="gallery-label">Dress up day</span>
+    </div>
+
+    <div class="gallery-item">
+      <img src="./Photos/stock.jpg" alt="Show and tell">
+      <span class="gallery-label">Show & tell</span>
+    </div>
+
+    <!-- Duplicates -->
+    <div class="gallery-item">
+      <img src="./Photos/stock.jpg" alt="Preschool class">
+      <span class="gallery-label">Preschool class</span>
+    </div>
+
+    <div class="gallery-item">
+      <img src="./Photos/stock.jpg" alt="Aftercare homework">
+      <span class="gallery-label">Aftercare homework</span>
+    </div>
+
+    <div class="gallery-item">
+      <img src="./Photos/stock.jpg" alt="Tummy time">
+      <span class="gallery-label">Tummy time</span>
+    </div>
+
+    <div class="gallery-item">
+      <img src="./Photos/stock.jpg" alt="Garden time">
+      <span class="gallery-label">Garden time</span>
+    </div>
+
+    <div class="gallery-item">
+      <img src="./Photos/stock.jpg" alt="Dress up day">
+      <span class="gallery-label">Dress up day</span>
+    </div>
+
+    <div class="gallery-item">
+      <img src="./Photos/stock.jpg" alt="Show and tell">
+      <span class="gallery-label">Show & tell</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ─── ZONE 3: BOTTOM ─────────────────────────────────────── -->
+<section class="zone-bottom">
+
+  <!-- Mission quote -->
+  <div class="mission-banner reveal">
+    <p class="mission-quote">"Caring for children<br>is our mission."</p>
+    <p class="mission-attr">— Noah's Ark Pre-School & Day Care</p>
+  </div>
+
+  <!-- Contact section -->
+  <div class="contact-section" id="contact">
+    <div class="section-wrap">
+      <div class="section-header reveal">
+        <div class="section-label" style="background:rgba(255,255,255,0.25);color:white;">Get in touch</div>
+        <h2 class="section-title" style="color:white;">Ready to join the ark?</h2>
+        <p class="section-subtitle" style="color:rgba(255,255,255,0.75);">We'd love to meet you and your little one. Reach out and we'll get back to you quickly.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <h3 class="contact-title">Say hello 👋</h3>
+          <p class="contact-sub">Send us a WhatsApp, give us a call, or drop an email. We're always happy to answer questions and show families around.</p>
+
+          <div class="contact-row">
+            <div class="contact-icon-wrap" style="background:rgba(37,211,102,0.1);">📱</div>
+            <div class="contact-row-text">
+              <div class="contact-row-label">WhatsApp / Call</div>
+              <a href="tel:+27603944012" class="contact-row-val">060 394 4012</a>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-icon-wrap" style="background:rgba(78,205,196,0.1);">✉️</div>
+            <div class="contact-row-text">
+              <div class="contact-row-label">Email</div>
+              <a href="mailto:Noahsarkinfo24@gmail.com" class="contact-row-val">Noahsarkinfo24@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="cta-buttons">
+            <a href="https://wa.me/27603944012?text=Hi%20Noah%27s%20Ark!%20I%27d%20like%20to%20enroll%20my%20child." target="_blank" rel="noopener" class="btn-wa btn-wa-enroll">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.117 1.535 5.845L.054 23.454a.75.75 0 00.906.906l5.61-1.481A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75c-1.926 0-3.74-.518-5.298-1.42l-.38-.222-3.325.877.877-3.325-.222-.38A9.713 9.713 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+              Apply via WhatsApp
+            </a>
+            <a href="https://wa.me/27603944012?text=Hi%20Noah%27s%20Ark!%20I%27d%20like%20to%20book%20a%20tour%20of%20the%20school." target="_blank" rel="noopener" class="btn-wa btn-wa-tour">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.117 1.535 5.845L.054 23.454a.75.75 0 00.906.906l5.61-1.481A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75c-1.926 0-3.74-.518-5.298-1.42l-.38-.222-3.325.877.877-3.325-.222-.38A9.713 9.713 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+              Book a School Tour
+            </a>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-2">
+          <div class="map-card">
+            <iframe
+              class="map-embed"
+              src="https://maps.google.com/maps?q=Noah%27s+Ark+Pre-School+Irene&output=embed&z=15"
+              title="Noah's Ark location on Google Maps"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+            <div class="map-footer">
+              <div class="map-label">📍 Noah's Ark Pre-School & Day Care</div>
+              <div class="map-address">Irene, Centurion, South Africa</div>
+              <a href="https://maps.app.goo.gl/yDayK9RJVYzbncow8" target="_blank" rel="noopener" class="map-link">
+                Open in Google Maps →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-name">
+          <img src="./Photos/logo.png" alt="Noah's Ark logo" class="logo-img-slot" style="display:block;">
+          Noah's Ark
+        </div>
+        <div class="footer-brand-tag">Pre-School & Day Care</div>
+        <p class="footer-mission">Caring for children is our mission. We provide a safe, nurturing, and stimulating environment where every child can grow, learn, and thrive from their very first days.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Programs</div>
+        <ul class="footer-links">
+          <li><a href="https://maps.app.goo.gl/yDayK9RJVYzbncow8" target="_blank" rel="noopener">Baby Room (3–18 months)</a></li>
+          <li><a href="https://maps.app.goo.gl/yDayK9RJVYzbncow8" target="_blank" rel="noopener">Pre-School (18m – Grade R)</a></li>
+          <li><a href="https://maps.app.goo.gl/yDayK9RJVYzbncow8" target="_blank" rel="noopener">Aftercare (Grade 1–7)</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="tel:+27603944012">060 394 4012</a></li>
+          <li><a href="mailto:Noahsarkinfo24@gmail.com">Noahsarkinfo24@gmail.com</a></li>
+          <li><a href="https://maps.app.goo.gl/yDayK9RJVYzbncow8" target="_blank" rel="noopener">Find us on Google Maps</a></li>
+          <li><a href="https://wa.me/27603944012" target="_blank" rel="noopener">WhatsApp us</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <span>© 2025 Noah's Ark Pre-School & Day Care. All rights reserved.</span>
+      <span>Made with ❤️ for the little ones</span>
+    </div>
+  </footer>
+
+</section>
+
+<!-- ─── FLOATING CTA ──────────────────────────────────────── -->
+<div class="floating-cta" role="region" aria-label="Quick contact">
+  <div class="fcta-actions" id="fctaActions">
+    <a href="tel:+27603944012" class="fcta-btn fcta-call">📞 Quick Call</a>
+    <a href="https://wa.me/27603944012?text=Hi%20Noah%27s%20Ark!%20I%27d%20like%20to%20find%20out%20more." target="_blank" rel="noopener" class="fcta-btn fcta-wa">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.117 1.535 5.845L.054 23.454a.75.75 0 00.906.906l5.61-1.481A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75c-1.926 0-3.74-.518-5.298-1.42l-.38-.222-3.325.877.877-3.325-.222-.38A9.713 9.713 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+  <button class="fcta-toggle" id="fctaToggle" onclick="toggleFCTA()" aria-label="Open quick contact menu" aria-expanded="false">💬</button>
+</div>
+
+<!-- ─── SCRIPTS ───────────────────────────────────────────── -->
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Sticky nav shrink
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('nav');
+    if (window.scrollY > 60) {
+      nav.style.padding = '8px 40px';
+      nav.style.boxShadow = '0 2px 24px rgba(0,0,0,0.12)';
+    } else {
+      nav.style.padding = '12px 40px';
+      nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
+    }
+  });
+
+  // Floating CTA toggle
+  function toggleFCTA() {
+    const actions = document.getElementById('fctaActions');
+    const toggle = document.getElementById('fctaToggle');
+    const isOpen = actions.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen);
+    toggle.textContent = isOpen ? '✕' : '💬';
+  }
+
+  // Mobile menu (simplified toggle)
+  let mobileOpen = false;
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    mobileOpen = !mobileOpen;
+    if (mobileOpen) {
+      links.style.display = 'flex';
+      links.style.flexDirection = 'column';
+      links.style.position = 'absolute';
+      links.style.top = '72px';
+      links.style.left = '0';
+      links.style.right = '0';
+      links.style.background = 'rgba(255,255,255,0.97)';
+      links.style.padding = '16px 24px 24px';
+      links.style.boxShadow = '0 8px 32px rgba(0,0,0,0.1)';
+      links.style.gap = '4px';
+    } else {
+      links.style.display = '';
+    }
+  }
+
+  // Pause gallery on hover (accessibility)
+  document.querySelectorAll('.gallery-scroll').forEach(el => {
+    el.addEventListener('mouseenter', () => el.style.animationPlayState = 'paused');
+    el.addEventListener('mouseleave', () => el.style.animationPlayState = 'running');
+  });
+</script>
+
+</body>
+</html>
